@@ -3,91 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mestre das Massas | Alcyr Viana - Experiência High-End</title>
+    <title>Método Massas Artesanais | Chef Alcyr Viana</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    
     <style>
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: #0a0101;
-            color: #ffffff;
+        :root {
+            --color-wine: #8b2323;
+            --color-gold: #ffe092;
+            --color-gold-dark: #c5a059;
+            --bg-deep: #0a0101;
         }
 
-        .bg-premium-wine { background: linear-gradient(135deg, #120303 0%, #6e1a1a 100%); }
-        .text-gold { color: #ffe092; }
-        .bg-gold { background-color: #ffe092; }
-        .border-gold { border-color: #ffe092; }
-        .shadow-gold { box-shadow: 0 0 20px rgba(255, 224, 146, 0.2); }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-deep);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
 
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        .text-wine { color: var(--color-wine); }
+        .bg-wine { background-color: var(--color-wine); }
+        .text-gold { color: var(--color-gold); }
+        .bg-gold { background-color: var(--color-gold); }
+        
         .glass {
             background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
         
         .header-active {
-            background: rgba(10, 1, 1, 0.98);
+            background: rgba(10, 1, 1, 0.95);
             backdrop-filter: blur(10px);
-            padding: 0.2rem 0;
             border-bottom: 1px solid rgba(255, 224, 146, 0.1);
         }
 
-        .hero-gradient {
-            background: linear-gradient(to bottom, rgba(10, 1, 1, 0.3), #0a0101);
-        }
-
-        /* Efeito Ouro Reluzente no Texto */
         .golden-shimmer-text {
-            background: linear-gradient(
-                90deg,
-                #ffe092 0%,
-                #fff4d6 45%,
-                #ffffff 50%,
-                #fff4d6 55%,
-                #ffe092 100%
-            );
+            background: linear-gradient(90deg, #ffe092 0%, #fff4d6 45%, #ffffff 50%, #fff4d6 55%, #ffe092 100%);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: shineText 3s linear infinite;
-            display: inline-block;
+            animation: shineText 4s linear infinite;
         }
 
         @keyframes shineText {
             to { background-position: 200% center; }
         }
 
-        /* Efeito de Brilho nos Cards (Tech Shimmer) */
-        @keyframes shimmer {
-            0% { transform: translateX(-150%) skewX(-20deg); }
-            50% { transform: translateX(150%) skewX(-20deg); }
-            100% { transform: translateX(150%) skewX(-20deg); }
-        }
-
-        .shimmer-container {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .shimmer-container::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(
-                90deg,
-                transparent,
-                rgba(255, 224, 146, 0.1),
-                transparent
-            );
-            animation: shimmer 5s infinite;
-        }
-
-        /* Carrossel Infinito Automático */
         @keyframes infiniteScroll {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
@@ -96,481 +63,482 @@
         .carousel-track {
             display: flex;
             width: fit-content;
-            animation: infiniteScroll 40s linear infinite;
+            animation: infiniteScroll 80s linear infinite;
         }
 
-        .carousel-track:hover {
-            animation-play-state: paused;
+        .carousel-track:hover { animation-play-state: paused; }
+
+        .btn-gold-hover:hover {
+            box-shadow: 0 0 30px rgba(255, 224, 146, 0.3);
+            transform: translateY(-2px);
         }
 
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        .tech-grid {
-            background-image: radial-gradient(rgba(255, 224, 146, 0.05) 1px, transparent 1px);
-            background-size: 50px 50px;
-        }
-
-        /* Ajuste de opacidade para fotos de fundo */
-        .section-bg-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            overflow: hidden;
-        }
-        .section-bg-overlay img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: blur(4px) brightness(0.35); 
-            opacity: 0.85;
-        }
-
-        /* Estilo para o Vídeo de Fundo na Jornada */
-        .video-background-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            overflow: hidden;
-            pointer-events: none;
-        }
-        
-        .video-background-container iframe {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 100vw;
-            height: 100vh;
-            transform: translate(-50%, -50%);
-            object-fit: cover;
-            filter: brightness(0.3) saturate(1.2) sepia(0.2);
-            opacity: 0.8;
-        }
-
-        @media (min-aspect-ratio: 16/9) {
-            .video-background-container iframe { height: 56.25vw; }
-        }
-        @media (max-aspect-ratio: 16/9) {
-            .video-background-container iframe { width: 177.78vh; }
-        }
-
-        .video-tint {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, rgba(10,1,1,0.6), rgba(139,35,35,0.2), rgba(10,1,1,0.7));
-            z-index: 1;
-        }
-
-        details summary::-webkit-details-marker { display:none; }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-gold-dark); }
     </style>
 </head>
 <body class="antialiased selection:bg-gold selection:text-wine">
 
-    <!-- HEADER -->
-    <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 py-4 px-6 md:px-16 flex justify-between items-center bg-transparent">
+    <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 py-4 px-6 md:px-12 flex justify-between items-center bg-transparent">
         <div class="flex items-center">
-            <img src="https://i.postimg.cc/PNnPyq1P/unnamed-1.png" alt="Logo Alcyr Viana" class="h-24 md:h-32 w-auto transition-all">
+            <img src="https://i.postimg.cc/PNnPyq1P/unnamed-1.png" alt="Logo Alcyr Viana" class="h-12 md:h-16 w-auto object-contain">
         </div>
         
-        <nav class="hidden lg:flex gap-10 text-[10px] font-bold uppercase tracking-[0.3em] text-gray-300">
-            <a href="#transformacao" class="hover:text-gold transition-colors">A Escolha</a>
-            <a href="#jornada" class="hover:text-gold transition-colors">Método</a>
-            <a href="#mestre" class="hover:text-gold transition-colors">Chef</a>
-            <a href="#oferta" class="hover:text-gold transition-colors">Vagas</a>
+        <nav class="hidden lg:flex gap-8 text-[10px] font-bold uppercase tracking-[0.4em] text-gray-400">
+            <a href="#transformacao" class="hover:text-gold transition-colors">Propósito</a>
+            <a href="#jornada" class="hover:text-gold transition-colors">O Método</a>
+            <a href="#mestre" class="hover:text-gold transition-colors">O Chef</a>
+            <a href="#reconhecimento" class="hover:text-gold transition-colors">Depoimentos</a>
         </nav>
 
-        <a href="#oferta" class="bg-gold text-black px-10 py-4 rounded-full font-black text-[11px] uppercase tracking-widest shadow-gold hover:scale-105 transition-all">
-            Garantir Minha Vaga
+        <a href="#oferta" class="bg-gold text-black px-8 py-2 rounded-full font-black text-[10px] uppercase tracking-widest btn-gold-hover transition-all hidden md:block">
+            Inscrições Abertas
         </a>
     </header>
 
-    <!-- HERO SECTION -->
-    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
         <div class="absolute inset-0 z-0">
-            <!-- Nova Foto Hero -->
-            <img src="https://i.postimg.cc/XJ3nx7Nc/creamy-fettuccine-pasta-fork.jpg" alt="Massa Artesanal Premium" class="w-full h-full object-cover brightness-[0.35]">
-            <div class="absolute inset-0 hero-gradient"></div>
+            <img src="https://i.postimg.cc/XJ3nx7Nc/creamy-fettuccine-pasta-fork.jpg" alt="Fundo Hero" class="w-full h-full object-cover scale-110 brightness-[0.2] transition-transform duration-[10s] hover:scale-100">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#0a0101]/60 to-[#0a0101]"></div>
         </div>
 
-        <div class="container mx-auto px-6 relative z-10 text-center space-y-10">
-            <h1 class="text-6xl md:text-[7.5rem] font-black leading-[1] tracking-tighter uppercase">
-                Domine a arte das <br>
-                <span class="golden-shimmer-text font-light">massas artesanais</span>
+        <div class="container mx-auto px-6 relative z-10 text-center space-y-8">
+            <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-gold/20 bg-gold/5 mb-4">
+                <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-gold">Lançamento Exclusivo Online</span>
+            </div>
+            
+            <h1 class="text-4xl md:text-7xl lg:text-8xl font-black leading-[0.95] tracking-tight uppercase">
+                A Alma das <br>
+                <span class="golden-shimmer-text font-light italic font-serif lowercase tracking-normal">massas artesanais</span>
             </h1>
             
-            <p class="text-xl md:text-2xl text-gray-400 max-w-4xl mx-auto font-light leading-relaxed">
-                Um método tecnológico e preciso para transformar ingredientes simples em experiências gastronómicas de padrão internacional.
+            <p class="text-lg md:text-2xl text-gray-400 max-w-3xl mx-auto font-light leading-relaxed">
+                Transmuta farinha e ovos em arte. Um método profissional que une técnica clássica francesa e identidade gastronómica brasileira.
             </p>
 
-            <div class="pt-12">
-                <a href="#oferta" class="bg-gold text-black px-20 py-8 rounded-2xl font-black text-2xl shadow-2xl block md:inline-block hover:scale-105 transition-all uppercase tracking-widest">
-                    Quero Dominar o Método
+            <div class="pt-8 flex flex-col md:flex-row items-center justify-center gap-6">
+                <a href="#oferta" class="w-full md:w-auto bg-gold text-black px-12 py-5 rounded-2xl font-black text-lg shadow-2xl hover:scale-105 transition-all uppercase tracking-widest btn-gold-hover">
+                    Dominar o Método
+                </a>
+                <a href="#jornada" class="group flex items-center gap-3 text-white font-bold uppercase tracking-widest text-xs">
+                    Ver Conteúdo <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-2 transition-transform"></i>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- DORES SECTION -->
-    <section class="py-24 relative overflow-hidden">
-        <div class="section-bg-overlay">
-            <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&q=80&w=1920" alt="Fundo Detalhe Massa">
+    <section class="py-24 bg-[#0a0101] relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-6">O que impede sua excelência?</h2>
+                <p class="text-gray-500 font-medium">Fazer massa é simples, mas dominar a estrutura exige método.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass p-8 rounded-[2rem] hover:border-gold/20 transition-colors group">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center mb-6">
+                        <i data-lucide="triangle-alert" class="text-red-500 w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 uppercase tracking-tighter">Rigidez</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Massas que retraem e não abrem, fruto de um glúten mal trabalhado.</p>
+                </div>
+                <div class="glass p-8 rounded-[2rem] hover:border-gold/20 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center mb-6">
+                        <i data-lucide="weight" class="text-red-500 w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 uppercase tracking-tighter">Peso</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Nhoques pesados e indigestos que escondem o sabor real dos insumos.</p>
+                </div>
+                <div class="glass p-8 rounded-[2rem] hover:border-gold/20 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center mb-6">
+                        <i data-lucide="droplets" class="text-red-500 w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 uppercase tracking-tighter">Imprecisão</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Ignorar as variáveis de temperatura e umidade da farinha no dia a dia.</p>
+                </div>
+                <div class="glass p-8 rounded-[2rem] hover:border-gold/20 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/10 flex items-center justify-center mb-6">
+                        <i data-lucide="ban" class="text-red-500 w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 uppercase tracking-tighter">Amadorismo</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Seguir receitas sem entender a química por trás de cada etapa.</p>
+                </div>
+            </div>
         </div>
-        
-        <div class="container mx-auto px-6 relative z-10">
+    </section>
+
+    <section id="transformacao" class="py-24 bg-white text-black">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-1/2 space-y-8">
+                    <span class="text-wine text-xs font-black uppercase tracking-[0.5em]">Identidade Gastronómica</span>
+                    <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-[0.9]">Cozinhar é um ato de <br><span class="text-wine font-serif italic lowercase tracking-normal">presença</span></h2>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        Este método não é apenas sobre o prato final. É sobre o ritual, a escolha do ingrediente e a capacidade de contar uma história através da textura e do molho.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8 pt-4">
+                        <div class="space-y-2">
+                            <h4 class="font-bold uppercase text-sm tracking-widest">Criatividade</h4>
+                            <p class="text-xs text-gray-500 leading-relaxed">Libere-se de moldes e crie suas próprias combinações autorais.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <h4 class="font-bold uppercase text-sm tracking-widest">Conexão</h4>
+                            <p class="text-xs text-gray-500 leading-relaxed">Transforme momentos à mesa em memórias inesquecíveis.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 relative">
+                    <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&q=80&w=800" alt="Massa Processo" class="rounded-[3rem] shadow-2xl relative z-10">
+                    <div class="absolute -bottom-10 -right-10 w-64 h-64 bg-wine/5 rounded-full -z-0"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="jornada" class="py-24 bg-[#0a0101] relative">
+        <div class="container mx-auto px-6">
             <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tighter text-white">Por que a maioria falha na cozinha?</h2>
-                <div class="h-[2px] w-24 bg-gold/40 mx-auto mt-8"></div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter">Estrutura do Método</h2>
+                <div class="h-1 w-24 bg-gold mx-auto mt-6"></div>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="glass p-10 rounded-[2.5rem]">
-                    <i data-lucide="triangle-alert" class="text-red-500 w-8 h-8 mb-6"></i>
-                    <h3 class="text-xl font-bold mb-4 uppercase tracking-tighter">Rigidez Excessiva</h3>
-                    <p class="text-sm text-gray-400 font-medium leading-relaxed">Massas que não abrem e retraem, destruindo a sua experiência no preparo.</p>
-                </div>
-                <div class="glass p-10 rounded-[2.5rem]">
-                    <i data-lucide="weight" class="text-red-500 w-8 h-8 mb-6"></i>
-                    <h3 class="text-xl font-bold mb-4 uppercase tracking-tighter">Falta de Leveza</h3>
-                    <p class="text-sm text-gray-400 font-medium leading-relaxed">Nhoques pesados e massudos que comprometem a digestão e o sabor.</p>
-                </div>
-                <div class="glass p-10 rounded-[2.5rem]">
-                    <i data-lucide="flask-conical" class="text-red-500 w-8 h-8 mb-6"></i>
-                    <h3 class="text-xl font-bold mb-4 uppercase tracking-tighter">Erro Químico</h3>
-                    <p class="text-sm text-gray-400 font-medium leading-relaxed">Não entender como a hidratação correta afeta a malha de glúten.</p>
-                </div>
-                <div class="glass p-10 rounded-[2.5rem]">
-                    <i data-lucide="ban" class="text-red-500 w-8 h-8 mb-6"></i>
-                    <h3 class="text-xl font-bold mb-4 uppercase tracking-tighter">Insegurança</h3>
-                    <p class="text-sm text-gray-400 font-medium leading-relaxed">Depender de receitas vagas que não explicam o real processo.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO: MOTIVAÇÃO / POR QUE COMPRAR (FUNDO BRANCO) -->
-    <section id="transformacao" class="py-32 relative overflow-hidden bg-white">
-        <div class="container mx-auto px-6 relative z-10">
-            <div class="text-center mb-20">
-                <span class="text-red-800 text-[12px] font-black uppercase tracking-[0.5em] mb-4 block">Estilo de Vida Artisan</span>
-                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter text-black">Mais do que apenas receitas</h2>
-                <div class="h-[2px] w-24 bg-red-800/40 mx-auto mt-8"></div>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                <div class="bg-gray-50 border border-gray-100 p-12 rounded-[3rem] text-center space-y-6 hover:shadow-xl transition-all group">
-                    <div class="w-16 h-16 bg-red-800/5 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
-                        <i data-lucide="heart" class="text-red-800 w-8 h-8"></i>
-                    </div>
-                    <h4 class="text-2xl font-bold uppercase tracking-tighter text-black">Pelas Pessoas Especiais</h4>
-                    <p class="text-gray-600 font-medium leading-relaxed">Surpreenda quem você ama com um jantar que demonstra cuidado em cada detalhe artesanal.</p>
-                </div>
-
-                <div class="bg-gray-50 border border-gray-100 p-12 rounded-[3rem] text-center space-y-6 hover:shadow-xl transition-all group">
-                    <div class="w-16 h-16 bg-red-800/5 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
-                        <i data-lucide="users" class="text-red-800 w-8 h-8"></i>
-                    </div>
-                    <div class="space-y-1">
-                        <h4 class="text-2xl font-bold uppercase tracking-tighter text-black">Reunir Amigos</h4>
-                        <span class="text-[10px] text-red-800 font-black uppercase tracking-widest block">O Anfitrião Inesquecível</span>
-                    </div>
-                    <p class="text-gray-600 font-medium leading-relaxed">Torne-se a referência do seu círculo social. Crie momentos de conexão genuína ao redor da mesa.</p>
-                </div>
-
-                <div class="bg-gray-50 border border-gray-100 p-12 rounded-[3rem] text-center space-y-6 hover:shadow-xl transition-all group">
-                    <div class="w-16 h-16 bg-red-800/5 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform">
-                        <i data-lucide="sparkles" class="text-red-800 w-8 h-8"></i>
-                    </div>
-                    <h4 class="text-2xl font-bold uppercase tracking-tighter text-black">Hobby Sofisticado</h4>
-                    <p class="text-gray-600 font-medium leading-relaxed">Desenvolva uma nova habilidade criativa. A cozinha como terapia e autoexpressão técnica.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- JORNADA DO MESTRE (8 MÓDULOS - FIXOS COM SHIMMER) -->
-    <section id="jornada" class="py-32 relative overflow-hidden tech-grid">
-        <div class="video-background-container">
-            <iframe src="https://player.vimeo.com/video/1189481972?badge=0&autopause=0&player_id=0&app_id=58479&background=1&autoplay=1&loop=1&muted=1&controls=0" frameborder="0" allow="autoplay; fullscreen" title="Fundo Massas Artisan"></iframe>
-            <div class="video-tint"></div>
-        </div>
-
-        <div class="container mx-auto px-6 relative z-10">
-            <div class="text-center mb-24">
-                <span class="text-gold text-[12px] font-black uppercase tracking-[0.5em] mb-4 block">Blueprint do Sabor</span>
-                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter text-white">A Jornada do Mestre</h2>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
-                <div class="shimmer-container glass p-8 rounded-[2rem] border-gold/10 group hover:border-gold/30 transition-all">
-                    <span class="text-gold font-mono text-[10px] tracking-widest font-bold">MÓDULO 01</span>
-                    <h3 class="text-lg font-extrabold uppercase my-4 group-hover:text-gold transition-colors">Ciência dos Insumos</h3>
-                    <p class="text-gray-400 text-[13px] font-medium leading-relaxed">Decodifique a farinha e a hidratação ideal para cada tipo de massa.</p>
-                </div>
-                <div class="shimmer-container glass p-8 rounded-[2rem] border-gold/10 group hover:border-gold/30 transition-all">
-                    <span class="text-gold font-mono text-[10px] tracking-widest font-bold">MÓDULO 02</span>
-                    <h3 class="text-lg font-extrabold uppercase my-4 group-hover:text-gold transition-colors">Dinâmica da Sova</h3>
-                    <p class="text-gray-400 text-[13px] font-medium leading-relaxed">Domine o tempo e a pressão para desenvolver o glúten com perfeição.</p>
-                </div>
-                <div class="shimmer-container glass p-8 rounded-[2rem] border-gold/10 group hover:border-gold/30 transition-all">
-                    <span class="text-gold font-mono text-[10px] tracking-widest font-bold">MÓDULO 03</span>
-                    <h3 class="text-lg font-extrabold uppercase my-4 group-hover:text-gold transition-colors">Estrutura e Descanso</h3>
-                    <p class="text-gray-400 text-[13px] font-medium leading-relaxed">O segredo da elasticidade através do controle térmico e repouso.</p>
-                </div>
-                <div class="shimmer-container glass p-8 rounded-[2rem] border-gold/10 group hover:border-gold/30 transition-all">
-                    <span class="text-gold font-mono text-[10px] tracking-widest font-bold">MÓDULO 04</span>
-                    <h3 class="text-lg font-extrabold uppercase my-4 group-hover:text-gold transition-colors">Modelagem Técnica</h3>
-                    <p class="text-gray-400 text-[13px] font-medium leading-relaxed">Arquitetura, cortes e texturas clássicas que valorizam o seu prato.</p>
-                </div>
-                <div class="shimmer-container glass p-8 rounded-[2rem] border-gold/10 group hover:border-gold/30 transition-all">
-                    <span class="text-gold font-mono text-[10px] tracking-widest font-bold">MÓDULO 05</span>
-                    <h3 class="text-lg font-extrabold uppercase my-4 group-hover:text-gold transition-colors">Nhoques e Variações</h3>
-                    <p class="text-gray-400 text-[13px] font-medium leading-relaxed">Técnicas avançadas para obter a leveza suprema e consistência ideal.</p>
-                </div>
-                <div class="shimmer-container glass p-8 rounded-[2rem] border-gold/10 group hover:border-gold/30 transition-all">
-                    <span class="text-gold font-mono text-[10px] tracking-widest font-bold">MÓDULO 06</span>
-                    <h3 class="text-lg font-extrabold uppercase my-4 group-hover:text-gold transition-colors">Molhos Autorais</h3>
-                    <p class="text-gray-400 text-[13px] font-medium leading-relaxed">Equilíbrio de acidez, gordura e sabor para harmonizações perfeitas.</p>
-                </div>
-                <div class="shimmer-container glass p-8 rounded-[2rem] border-gold/10 group hover:border-gold/30 transition-all">
-                    <span class="text-gold font-mono text-[10px] tracking-widest font-bold">MÓDULO 07</span>
-                    <h3 class="text-lg font-extrabold uppercase my-4 group-hover:text-gold transition-colors">Emplatamento de Elite</h3>
-                    <p class="text-gray-400 text-[13px] font-medium leading-relaxed">Finalização moderna e estética visual digna de um Chef executivo.</p>
-                </div>
-                <div class="shimmer-container glass p-8 rounded-[2rem] border-gold/10 group hover:border-gold/30 transition-all">
-                    <span class="text-gold font-mono text-[10px] tracking-widest font-bold">MÓDULO 08</span>
-                    <h3 class="text-lg font-extrabold uppercase my-4 group-hover:text-gold transition-colors">Harmonização e Vinhos</h3>
-                    <p class="text-gray-400 text-[13px] font-medium leading-relaxed">Domine a escolha da bebida ideal para elevar a sua massa artesanal.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROFESSOR (COM NÚMEROS ANIMADOS) -->
-    <section id="mestre" class="py-32 bg-white text-black overflow-hidden">
-        <div class="container mx-auto px-6 flex flex-col lg:flex-row gap-20 items-center">
-            <div class="lg:w-1/2">
-                <img src="https://i.postimg.cc/7P2nysm3/Whats-App-Image-2026-04-28-at-12-57-25.jpg" alt="Chef Alcyr Viana" class="rounded-[4rem] shadow-2xl w-full max-w-lg mx-auto border-[15px] border-gray-50">
-            </div>
-            <div class="lg:w-1/2 space-y-8 text-left">
-                <div class="space-y-4">
-                    <span class="text-red-800 font-black uppercase tracking-[0.4em] text-[10px]">Chef Executivo</span>
-                    <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter text-black">Alcyr Viana</h2>
-                    <div class="h-[2px] w-12 bg-red-800"></div>
-                </div>
-                <div class="space-y-6 text-xl font-medium leading-relaxed text-gray-700">
-                    <p>Chef executivo e docente com carreira internacional, Alcyr é o mentor por trás do Método Artisan.</p>
-                    <p>Com mais de 15 anos de vivência na alta gastronomia, ele traduz a complexidade técnica em processos lógicos, diretos e altamente eficientes.</p>
-                </div>
-                <div class="pt-8 grid grid-cols-2 gap-10 border-t border-gray-100" id="counter-section">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Module 01 -->
+                <div class="glass p-10 rounded-[2.5rem] border-white/5 hover:border-gold/30 transition-all flex flex-col justify-between h-full">
                     <div>
-                        <div class="flex items-baseline gap-1">
-                            <span class="text-4xl font-black text-red-800 animate-counter" data-target="2000">0</span>
-                            <span class="text-4xl font-black text-red-800">+</span>
-                        </div>
-                        <span class="text-[10px] uppercase font-bold text-gray-400 tracking-widest">Alunos Formados</span>
+                        <span class="text-gold font-bold text-[10px] tracking-[0.4em] uppercase">Módulo 01</span>
+                        <h3 class="text-2xl font-black uppercase my-4">Fundamentos Profissionais</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Bases da cozinha: aromatizantes, fundos, cortes e a ciência da higienização profissional.</p>
                     </div>
+                    <ul class="text-[10px] text-gray-500 uppercase font-bold tracking-widest space-y-2 border-t border-white/10 pt-6">
+                        <li>• Bases Aromáticas</li>
+                        <li>• Fundos e Caldos</li>
+                        <li>• Mise en Place</li>
+                    </ul>
+                </div>
+
+                <!-- Module 02 -->
+                <div class="glass p-10 rounded-[2.5rem] border-white/5 hover:border-gold/30 transition-all flex flex-col justify-between h-full">
                     <div>
-                        <div class="flex items-baseline gap-1">
-                            <span class="text-4xl font-black text-red-800 animate-counter" data-target="15">0</span>
-                            <span class="text-4xl font-black text-red-800">+</span>
-                        </div>
-                        <span class="text-[10px] uppercase font-bold text-gray-400 tracking-widest">Anos de Experiência</span>
+                        <span class="text-gold font-bold text-[10px] tracking-[0.4em] uppercase">Módulo 02</span>
+                        <h3 class="text-2xl font-black uppercase my-4">A Ciência do Trigo</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Entenda a hidratação, tipos de farinha e o desenvolvimento preciso da malha de glúten.</p>
+                    </div>
+                    <ul class="text-[10px] text-gray-500 uppercase font-bold tracking-widest space-y-2 border-t border-white/10 pt-6">
+                        <li>• Hidratação Correta</li>
+                        <li>• Repouso e Textura</li>
+                        <li>• Estrutura de Massa</li>
+                    </ul>
+                </div>
+
+                <!-- Module 03 -->
+                <div class="glass p-10 rounded-[2.5rem] border-white/5 hover:border-gold/30 transition-all flex flex-col justify-between h-full">
+                    <div>
+                        <span class="text-gold font-bold text-[10px] tracking-[0.4em] uppercase">Módulo 03</span>
+                        <h3 class="text-2xl font-black uppercase my-4">Formatos & Geometria</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Técnicas manuais para massas longas, curtas e recheadas com vedação perfeita.</p>
+                    </div>
+                    <ul class="text-[10px] text-gray-500 uppercase font-bold tracking-widest space-y-2 border-t border-white/10 pt-6">
+                        <li>• Massas Longas</li>
+                        <li>• Raviolis e Tortelinis</li>
+                        <li>• Encaixes e Dobras</li>
+                    </ul>
+                </div>
+
+                <!-- Module 04 -->
+                <div class="glass p-10 rounded-[2.5rem] border-white/5 hover:border-gold/30 transition-all flex flex-col justify-between h-full">
+                    <div>
+                        <span class="text-gold font-bold text-[10px] tracking-[0.4em] uppercase">Módulo 04</span>
+                        <h3 class="text-2xl font-black uppercase my-4">Nhoques & Relevos</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">A leveza absoluta. Nhoques de batata, abóbora e raízes brasileiras com técnica autoral.</p>
+                    </div>
+                    <ul class="text-[10px] text-gray-500 uppercase font-bold tracking-widest space-y-2 border-t border-white/10 pt-6">
+                        <li>• Textura Aveludada</li>
+                        <li>• Panquecas Técnicas</li>
+                        <li>• Molhos de Cobertura</li>
+                    </ul>
+                </div>
+
+                <!-- Module 05 -->
+                <div class="glass p-10 rounded-[2.5rem] border-white/5 hover:border-gold/30 transition-all flex flex-col justify-between h-full">
+                    <div>
+                        <span class="text-gold font-bold text-[10px] tracking-[0.4em] uppercase">Módulo 05</span>
+                        <h3 class="text-2xl font-black uppercase my-4">Arquitetura de Molhos</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">14 molhos contemporâneos que elevam o prato ao nível de alta gastronomia.</p>
+                    </div>
+                    <ul class="text-[10px] text-gray-500 uppercase font-bold tracking-widest space-y-2 border-t border-white/10 pt-6">
+                        <li>• Emulsões Clássicas</li>
+                        <li>• Infusões Autoras</li>
+                        <li>• Finalização de Prato</li>
+                    </ul>
+                </div>
+
+                <!-- Bonus -->
+                <div class="p-10 rounded-[2.5rem] border border-gold/40 bg-gold/5 flex flex-col justify-between h-full relative overflow-hidden group">
+                    <div class="absolute -top-4 -right-4 w-20 h-20 bg-gold/20 blur-2xl group-hover:w-40 group-hover:h-40 transition-all"></div>
+                    <div>
+                        <span class="text-gold font-bold text-[10px] tracking-[0.4em] uppercase">Bônus Especial</span>
+                        <h3 class="text-2xl font-black uppercase my-4">Negócio Gastronómico</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-6">Precificação, CMV e estratégias para transformar suas massas em fonte de renda.</p>
+                    </div>
+                    <div class="flex items-center gap-3 text-gold">
+                        <i data-lucide="trending-up" class="w-5 h-5"></i>
+                        <span class="text-[10px] font-black uppercase tracking-widest">Escalabilidade & Lucro</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- PROVA SOCIAL (CARROSSEL INFINITO AUTOMÁTICO) -->
-    <section class="py-24 bg-gray-50 overflow-hidden relative">
-        <div class="container mx-auto px-6 mb-12 text-center">
-            <h3 class="text-gray-400 uppercase tracking-[0.4em] font-black text-[11px]">Resultados Reais dos Alunos</h3>
+    <section id="mestre" class="py-24 bg-white text-black">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-20 items-center">
+                <div class="lg:w-2/5 order-2 lg:order-1">
+                    <div class="relative">
+                        <img src="https://i.postimg.cc/cCKYVPS6/Whats-App-Image-2026-04-28-at-12-57-25-(1).jpg" alt="Chef Alcyr Viana" class="rounded-[4rem] shadow-3xl grayscale hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute -bottom-8 -left-8 glass border-black/10 bg-white/80 p-8 rounded-3xl shadow-xl">
+                            <div class="text-4xl font-black text-wine leading-none">30+</div>
+                            <div class="text-[9px] font-bold uppercase tracking-widest text-gray-400 mt-2">Anos de Experiência</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-3/5 order-1 lg:order-2 space-y-8">
+                    <span class="text-wine text-xs font-black uppercase tracking-[0.5em]">O Mentor</span>
+                    <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-none">Alcyr Viana</h2>
+                    <div class="h-1 w-20 bg-wine"></div>
+                    <div class="space-y-6 text-gray-700 text-lg leading-relaxed font-medium">
+                        <p>Doutor em Educação e Tecnólogo em Gastronomia, Alcyr une o rigor acadêmico à paixão pela bancada. Ex-coordenador no <strong class="text-black">IF Goiano</strong>, sua vida é dedicada à pesquisa da biodiversidade brasileira aplicada à alta cozinha.</p>
+                        <p>Autor de obras fundamentais como <em class="italic">"PANC na Cozinha Vegana"</em>, traz um olhar contemporâneo e sustentável para a tradição artesanal.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <span class="px-4 py-2 rounded-full border border-gray-200 text-[10px] font-bold uppercase tracking-widest text-gray-500">Doutor em Educação</span>
+                        <span class="px-4 py-2 rounded-full border border-gray-200 text-[10px] font-bold uppercase tracking-widest text-gray-500">Mestre em Ciências Agrícolas</span>
+                        <span class="px-4 py-2 rounded-full border border-gray-200 text-[10px] font-bold uppercase tracking-widest text-gray-500">Pesquisador PANC</span>
+                    </div>
+                </div>
+            </div>
         </div>
-        
-        <div class="carousel-track-wrapper overflow-hidden relative">
+    </section>
+
+    <section id="reconhecimento" class="py-24 bg-[#0d0101]">
+        <div class="container mx-auto px-6 mb-16">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-4">Reconhecimento</h2>
+                <p class="text-gold font-medium">Uma trajetória consolidada em eventos e circuitos de elite.</p>
+            </div>
+        </div>
+
+        <div class="carousel-track-wrapper overflow-hidden pb-20">
             <div class="carousel-track">
-                <!-- Imagens -->
-                <div class="min-w-[320px] md:min-w-[400px] h-[450px] mx-3 rounded-[3rem] overflow-hidden shadow-2xl">
-                    <img src="https://i.postimg.cc/6pgCSCn1/instituto-alcyr-viana-post-28-02-2026-17-52-403842751594924764999.jpg" class="w-full h-full object-cover" loading="lazy">
+                <!-- Using original URLs for authenticity -->
+                <div class="carousel-item w-[300px] md:w-[500px] h-[350px] mx-4 rounded-[3rem] overflow-hidden glass relative group">
+                    <img src="https://i.postimg.cc/gkbzS28Z/Captura-de-Tela-2026-05-15-a-s-09-25-10.png" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-8 flex items-end">
+                        <span class="text-xs font-bold uppercase tracking-widest">Trajetória e Eventos</span>
+                    </div>
                 </div>
-                <div class="min-w-[320px] md:min-w-[400px] h-[450px] mx-3 rounded-[3rem] overflow-hidden shadow-2xl">
-                    <img src="https://i.postimg.cc/VkpXTXnZ/instituto-alcyr-viana-post-28-02-2026-17-52-403842751602206111908.jpg" class="w-full h-full object-cover" loading="lazy">
+                <div class="carousel-item w-[300px] md:w-[500px] h-[350px] mx-4 rounded-[3rem] overflow-hidden glass relative group">
+                    <img src="https://i.postimg.cc/SsMs5H16/Whats-App-Image-2026-05-11-at-12-54-23.jpg" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-8 flex items-end">
+                        <span class="text-xs font-bold uppercase tracking-widest">Club Empar Experience</span>
+                    </div>
                 </div>
-                <div class="min-w-[320px] md:min-w-[400px] h-[450px] mx-3 rounded-[3rem] overflow-hidden shadow-2xl">
-                    <img src="https://i.postimg.cc/mgJ7q7Cd/instituto-alcyr-viana-post-28-02-2026-17-52-403842751605167290141.jpg" class="w-full h-full object-cover" loading="lazy">
+                <div class="carousel-item w-[300px] md:w-[500px] h-[350px] mx-4 rounded-[3rem] overflow-hidden glass relative group">
+                    <img src="https://i.postimg.cc/c47sVGBg/Captura-de-Tela-2026-05-15-a-s-09-23-52.png" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-8 flex items-end">
+                        <span class="text-xs font-bold uppercase tracking-widest">Mestre Laurent Suaudeau</span>
+                    </div>
                 </div>
-                <div class="min-w-[320px] md:min-w-[400px] h-[450px] mx-3 rounded-[3rem] overflow-hidden shadow-2xl">
-                    <img src="https://i.postimg.cc/4xqpMpVS/instituto-alcyr-viana-post-28-02-2026-17-52-403842751607272817071.jpg" class="w-full h-full object-cover" loading="lazy">
+                <!-- Clones for loop -->
+                <div class="carousel-item w-[300px] md:w-[500px] h-[350px] mx-4 rounded-[3rem] overflow-hidden glass relative group">
+                    <img src="https://i.postimg.cc/KzMzVCpp/Whats-App-Image-2026-05-11-at-13-12-58.jpg" class="w-full h-full object-cover">
                 </div>
-                <div class="min-w-[320px] md:min-w-[400px] h-[450px] mx-3 rounded-[3rem] overflow-hidden shadow-2xl">
-                    <img src="https://i.postimg.cc/6QZCNTfV/instituto-alcyr-viana-post-28-02-2026-17-52-403842751607625089330.jpg" class="w-full h-full object-cover" loading="lazy">
+                <div class="carousel-item w-[300px] md:w-[500px] h-[350px] mx-4 rounded-[3rem] overflow-hidden glass relative group">
+                    <img src="https://i.postimg.cc/rF2Vnwxt/Captura-de-Tela-2026-05-15-a-s-09-25-02.png" class="w-full h-full object-cover">
                 </div>
-                <!-- Clones para loop infinito -->
-                <div class="min-w-[320px] md:min-w-[400px] h-[450px] mx-3 rounded-[3rem] overflow-hidden shadow-2xl">
-                    <img src="https://i.postimg.cc/6pgCSCn1/instituto-alcyr-viana-post-28-02-2026-17-52-403842751594924764999.jpg" class="w-full h-full object-cover" loading="lazy">
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6">
+            <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
+                <div class="glass p-10 rounded-[3rem] text-center space-y-6">
+                    <div class="flex justify-center items-center gap-2">
+                        <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Google" class="h-5">
+                    </div>
+                    <div class="text-6xl font-black text-white">5.0</div>
+                    <div class="flex justify-center text-gold gap-1">
+                        <i data-lucide="star" class="fill-current w-5 h-5"></i>
+                        <i data-lucide="star" class="fill-current w-5 h-5"></i>
+                        <i data-lucide="star" class="fill-current w-5 h-5"></i>
+                        <i data-lucide="star" class="fill-current w-5 h-5"></i>
+                        <i data-lucide="star" class="fill-current w-5 h-5"></i>
+                    </div>
+                    <p class="text-[10px] uppercase font-bold tracking-widest text-gray-500">Reputação Impecável</p>
                 </div>
-                <div class="min-w-[320px] md:min-w-[400px] h-[450px] mx-3 rounded-[3rem] overflow-hidden shadow-2xl">
-                    <img src="https://i.postimg.cc/VkpXTXnZ/instituto-alcyr-viana-post-28-02-2026-17-52-403842751602206111908.jpg" class="w-full h-full object-cover" loading="lazy">
+
+                <div class="md:col-span-2 grid gap-4">
+                    <div class="glass p-8 rounded-[2.5rem] border-white/5 flex gap-6 items-start">
+                        <div class="w-12 h-12 rounded-full bg-emerald-900/40 flex-shrink-0 flex items-center justify-center font-bold text-emerald-400">MA</div>
+                        <div>
+                            <p class="text-gray-300 italic mb-4">"O método do Chef Alcyr mudou minha percepção sobre a cozinha. Não é só massa, é técnica pura e sabor autêntico."</p>
+                            <span class="text-xs font-black uppercase tracking-widest text-white">— Mariana Almeida</span>
+                        </div>
+                    </div>
+                    <div class="glass p-8 rounded-[2.5rem] border-white/5 flex gap-6 items-start">
+                        <div class="w-12 h-12 rounded-full bg-emerald-900/40 flex-shrink-0 flex items-center justify-center font-bold text-emerald-400">RS</div>
+                        <div>
+                            <p class="text-gray-300 italic mb-4">"Surpreendente a didática. Consegui reproduzir pratos de restaurante em casa logo nas primeiras semanas."</p>
+                            <span class="text-xs font-black uppercase tracking-widest text-white">— Ricardo Santos</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- OFERTA -->
-    <section id="oferta" class="py-32 relative overflow-hidden tech-grid border-t border-white/5">
-        <div class="container mx-auto px-6 relative z-10">
-            <div class="max-w-5xl mx-auto glass rounded-[4rem] border-gold/30 shadow-2xl overflow-hidden">
-                <div class="grid md:grid-cols-2">
-                    <div class="p-12 md:p-16 space-y-10">
-                        <h3 class="text-4xl font-black uppercase tracking-tighter leading-none">Método <br><span class="text-gold">Massas Artesanais</span></h3>
-                        <ul class="space-y-5">
-                            <li class="flex items-center gap-4 text-xs text-gray-300 font-bold uppercase tracking-wider">
-                                <i data-lucide="check" class="text-gold w-5 h-5"></i> 08 Módulos de Alta Definição
-                            </li>
-                            <li class="flex items-center gap-4 text-xs text-gray-300 font-bold uppercase tracking-wider">
-                                <i data-lucide="check" class="text-gold w-5 h-5"></i> Suporte Direto com Alcyr
-                            </li>
-                            <li class="flex items-center gap-4 text-xs text-gray-300 font-bold uppercase tracking-wider">
-                                <i data-lucide="check" class="text-gold w-5 h-5"></i> Acesso à Comunidade VIP
-                            </li>
-                        </ul>
+    <section id="oferta" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-wine/10 -z-10"></div>
+        <div class="container mx-auto px-6">
+            <div class="max-w-5xl mx-auto glass rounded-[4rem] border-gold/20 overflow-hidden shadow-3xl">
+                <div class="grid lg:grid-cols-2 items-stretch">
+                    <div class="p-12 md:p-20 space-y-10">
+                        <h3 class="text-4xl font-black uppercase tracking-tighter leading-none">Invista na sua <br><span class="text-gold">Maestria</span></h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-6 h-6 rounded-full bg-gold/20 flex items-center justify-center text-gold">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-sm font-bold uppercase tracking-widest text-gray-300">Acesso Vitalício às Aulas</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-6 h-6 rounded-full bg-gold/20 flex items-center justify-center text-gold">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-sm font-bold uppercase tracking-widest text-gray-300">Certificado de Conclusão</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-6 h-6 rounded-full bg-gold/20 flex items-center justify-center text-gold">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-sm font-bold uppercase tracking-widest text-gray-300">Materiais Complementares (PDF)</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="bg-white/5 p-12 md:p-16 text-center flex flex-col justify-center border-l border-white/5">
-                        <span class="text-gray-500 line-through text-lg mb-2 font-medium tracking-widest">R$ 697,00</span>
-                        <div class="text-white text-7xl font-black mb-10 tracking-tighter">497,00</div>
-                        <a href="#" class="bg-gold text-black py-6 rounded-2xl font-black text-xl uppercase tracking-widest hover:scale-105 transition-all shadow-gold">
-                            Garantir Vaga
+                    <div class="bg-white/5 p-12 md:p-20 flex flex-col justify-center text-center border-l border-white/5">
+                        <span class="text-gray-500 line-through text-lg tracking-widest mb-2">De R$ 697,00</span>
+                        <span class="text-gold text-[10px] font-black uppercase tracking-[0.4em] mb-4">Primeira Turma Online</span>
+                        
+                        <div class="flex items-baseline justify-center gap-2 mb-8">
+                            <span class="text-2xl font-bold">10x</span>
+                            <span class="text-7xl md:text-8xl font-black tracking-tighter">39,70</span>
+                        </div>
+                        
+                        <a href="#" class="bg-gold text-black py-6 rounded-2xl font-black text-xl uppercase tracking-widest btn-gold-hover transition-all">
+                            Começar Agora
                         </a>
-                        <p class="text-[10px] text-gray-500 mt-6 uppercase font-black tracking-[0.2em]">Vagas Limitadas / Masterclass 100% Online</p>
+                        
+                        <div class="flex items-center justify-center gap-6 mt-8 text-gray-500">
+                            <div class="flex flex-col items-center gap-1">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                                <span class="text-[8px] font-bold uppercase tracking-widest">7 Dias de Garantia</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-1">
+                                <i data-lucide="lock" class="w-5 h-5"></i>
+                                <span class="text-[8px] font-bold uppercase tracking-widest">Pagamento Seguro</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FAQ SECTION -->
-    <section class="py-32 relative bg-[#0a0101] tech-grid">
-        <div class="container mx-auto px-6 max-w-4xl relative z-10">
-            <div class="text-center mb-20">
-                <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white">Esclarecimentos Técnicos</h2>
-                <div class="h-[2px] w-24 bg-gold/40 mx-auto mt-8"></div>
-            </div>
-
+    <section class="py-24 bg-[#0a0101]">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tighter text-center mb-16">Perguntas Frequentes</h2>
+            
             <div class="space-y-4">
                 <details class="glass group rounded-3xl transition-all duration-300">
                     <summary class="p-8 cursor-pointer flex justify-between items-center outline-none">
-                        <span class="text-lg font-bold uppercase tracking-widest text-white">Preciso de equipamentos caros?</span>
-                        <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center group-open:rotate-180 transition-transform">
-                            <i data-lucide="chevron-down" class="text-gold"></i>
-                        </div>
+                        <span class="text-sm font-bold uppercase tracking-widest">O curso é para iniciantes?</span>
+                        <i data-lucide="chevron-down" class="text-gold w-5 h-5 group-open:rotate-180 transition-transform"></i>
                     </summary>
-                    <div class="px-8 pb-8 text-gray-400 font-medium text-sm leading-relaxed">
-                        Não. O método Artisan foca na técnica manual e no domínio dos processos. Você conseguirá resultados profissionais utilizando o que já tem na sua cozinha.
+                    <div class="px-8 pb-8 text-gray-400 text-sm leading-relaxed">
+                        Sim. O método foi desenhado para levar você do zero absoluto até a compreensão de técnicas avançadas de alta gastronomia, respeitando cada etapa do aprendizado.
                     </div>
                 </details>
+
                 <details class="glass group rounded-3xl transition-all duration-300">
                     <summary class="p-8 cursor-pointer flex justify-between items-center outline-none">
-                        <span class="text-lg font-bold uppercase tracking-widest text-white">Por quanto tempo tenho acesso?</span>
-                        <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center group-open:rotate-180 transition-transform">
-                            <i data-lucide="chevron-down" class="text-gold"></i>
-                        </div>
+                        <span class="text-sm font-bold uppercase tracking-widest">Como funciona o suporte?</span>
+                        <i data-lucide="chevron-down" class="text-gold w-5 h-5 group-open:rotate-180 transition-transform"></i>
                     </summary>
-                    <div class="px-8 pb-8 text-gray-400 font-medium text-sm leading-relaxed">
-                        O seu acesso é garantido por 1 ano (12 meses), incluindo todas as atualizações e novas aulas que forem adicionadas ao método durante este período.
+                    <div class="px-8 pb-8 text-gray-400 text-sm leading-relaxed">
+                        Você terá acesso a uma área exclusiva de membros para tirar dúvidas diretamente com a equipe do Chef Alcyr Viana em cada aula.
                     </div>
                 </details>
+
                 <details class="glass group rounded-3xl transition-all duration-300">
                     <summary class="p-8 cursor-pointer flex justify-between items-center outline-none">
-                        <span class="text-lg font-bold uppercase tracking-widest text-white">As receitas são vegetarianas?</span>
-                        <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center group-open:rotate-180 transition-transform">
-                            <i data-lucide="chevron-down" class="text-gold"></i>
-                        </div>
+                        <span class="text-sm font-bold uppercase tracking-widest">As receitas são vegetarianas?</span>
+                        <i data-lucide="chevron-down" class="text-gold w-5 h-5 group-open:rotate-180 transition-transform"></i>
                     </summary>
-                    <div class="px-8 pb-8 text-gray-400 font-medium text-sm leading-relaxed">
-                        Sim. O foco principal é a pureza da massa e a harmonização técnica. Todas as massas e molhos autorais ensinados são livres de proteína animal (carne).
-                    </div>
-                </details>
-                <details class="glass group rounded-3xl transition-all duration-300">
-                    <summary class="p-8 cursor-pointer flex justify-between items-center outline-none">
-                        <span class="text-lg font-bold uppercase tracking-widest text-white">O curso serve para iniciantes?</span>
-                        <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center group-open:rotate-180 transition-transform">
-                            <i data-lucide="chevron-down" class="text-gold"></i>
-                        </div>
-                    </summary>
-                    <div class="px-8 pb-8 text-gray-400 font-medium text-sm leading-relaxed">
-                        Absolutamente. Partimos do zero absoluto, explicando a química dos ingredientes até chegarmos ao emplatamento de elite. É um mapa completo para qualquer nível.
-                    </div>
-                </details>
-                <details class="glass group rounded-3xl transition-all duration-300">
-                    <summary class="p-8 cursor-pointer flex justify-between items-center outline-none">
-                        <span class="text-lg font-bold uppercase tracking-widest text-white">Como funciona o suporte?</span>
-                        <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center group-open:rotate-180 transition-transform">
-                            <i data-lucide="chevron-down" class="text-gold"></i>
-                        </div>
-                    </summary>
-                    <div class="px-8 pb-8 text-gray-400 font-medium text-sm leading-relaxed">
-                        Você terá acesso a uma área de membros exclusiva onde poderá tirar dúvidas diretamente com o Chef Alcyr Viana e sua equipe técnica.
+                    <div class="px-8 pb-8 text-gray-400 text-sm leading-relaxed">
+                        Sim. O foco do Método Massas Artesanais é a técnica da massa em si e molhos à base de vegetais, queijos e infusões, sem a utilização de carnes.
                     </div>
                 </details>
             </div>
         </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="py-16 bg-[#0a0101] border-t border-white/5 text-center text-gray-600">
-        <img src="https://i.postimg.cc/PNnPyq1P/unnamed-1.png" alt="Logo" class="h-16 mx-auto mb-8 opacity-40 grayscale">
-        <p class="text-[9px] uppercase tracking-[0.6em] font-black">Alcyr Viana | Alta Gastronomia Artesanal</p>
+    <footer class="py-16 bg-[#0a0101] border-t border-white/5">
+        <div class="container mx-auto px-6 text-center">
+            <img src="https://i.postimg.cc/PNnPyq1P/unnamed-1.png" alt="Logo" class="h-20 mx-auto mb-10 grayscale opacity-40">
+            <div class="flex justify-center gap-8 mb-10 text-gray-500">
+                <a href="#" class="hover:text-gold transition-colors"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                <a href="#" class="hover:text-gold transition-colors"><i data-lucide="youtube" class="w-6 h-6"></i></a>
+                <a href="#" class="hover:text-gold transition-colors"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+            </div>
+            <p class="text-[9px] uppercase tracking-[0.5em] font-black text-gray-600">
+                © 2024 Alcyr Viana | Todos os direitos reservados
+            </p>
+        </div>
     </footer>
 
-    <script src="https://player.vimeo.com/api/player.js"></script>
     <script>
         lucide.createIcons();
 
-        // Header Scroll
+        // Navbar interaction
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
-            if (window.scrollY > 50) {
+            if (window.scrollY > 100) {
                 nav.classList.add('header-active');
+                nav.classList.replace('py-4', 'py-2');
             } else {
                 nav.classList.remove('header-active');
+                nav.classList.replace('py-2', 'py-4');
             }
         });
 
-        // Contadores Animados
-        const counterSection = document.getElementById('counter-section');
-        const counters = document.querySelectorAll('.animate-counter');
-        let activated = false;
-
-        const animateCounters = () => {
-            counters.forEach(counter => {
-                const target = +counter.getAttribute('data-target');
-                const updateCount = () => {
-                    const count = +counter.innerText;
-                    const speed = target > 100 ? 60 : 10;
-                    const increment = Math.max(1, target / speed);
-
-                    if (count < target) {
-                        counter.innerText = Math.ceil(count + increment);
-                        setTimeout(updateCount, 40);
-                    } else {
-                        counter.innerText = target;
-                    }
-                };
-                updateCount();
+        // Simple Intersection Observer for Reveal effects
+        const revealOptions = { threshold: 0.1 };
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
             });
-        };
+        }, revealOptions);
 
-        const observer = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting && !activated) {
-                animateCounters();
-                activated = true;
-            }
-        }, { threshold: 0.5 });
-
-        if(counterSection) observer.observe(counterSection);
+        document.querySelectorAll('.glass').forEach(el => {
+            el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700');
+            revealObserver.observe(el);
+        });
     </script>
 </body>
 </html>
